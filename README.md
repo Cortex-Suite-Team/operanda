@@ -24,3 +24,13 @@ This repository is the public product and release hub. Internal development is m
 ## License
 
 Operanda is distributed under the [Elastic License 2.0](LICENSE).
+
+## Third-party acknowledgements
+
+Operanda incorporates third-party software and assets. Each component retains its own license and applicable copyright notices; the Elastic License 2.0 applies to Operanda's own code, not to third-party components licensed separately.
+
+- [Licensing notice and code provenance](NOTICE.md)
+- [Python third-party licenses](docs/PYTHON_THIRD_PARTY_LICENSES.md)
+- [Frontend third-party license notices](docs/FRONTEND_THIRD_PARTY_NOTICES.md)
+
+These inventories are being verified against the first public release artifacts. The applicable original license texts and notices remain authoritative.
