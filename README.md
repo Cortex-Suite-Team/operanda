@@ -4,6 +4,8 @@
 
 Operanda brings organizational structure, business processes and everyday work together in one application.
 
+**Operanda 0.1.20 is available.** Managers can create assignments with clear briefs, review submissions and decision history, and manage work with safer concurrent updates and multiple attachments.
+
 ## Capabilities
 
 - **Organization Designer** — define organizational units, positions, responsibilities and assignments.
@@ -14,7 +16,8 @@ Operanda supports self-hosted deployment and an English, Russian and Turkish use
 
 ## Resources
 
-- [Releases and downloads](https://github.com/Cortex-Suite-Team/operanda/releases)
+- [Download Operanda 0.1.20](https://github.com/Cortex-Suite-Team/operanda/releases/tag/v0.1.20)
+- [All releases and downloads](https://github.com/Cortex-Suite-Team/operanda/releases)
 - [User Guide — Quick Start and everyday work](docs/user-guide/USER_GUIDE.md)
 - [Administration Guide — installation and maintenance](docs/admin-guide/ADMINISTRATION_GUIDE.md)
 - [Integration Guide — REST API and external applications](docs/integration-guide/INTEGRATION_GUIDE.md)
@@ -34,5 +37,3 @@ Operanda incorporates third-party software and assets. Each component retains it
 - [Licensing notice and code provenance](NOTICE.md)
 - [Python third-party licenses](docs/PYTHON_THIRD_PARTY_LICENSES.md)
 - [Frontend third-party license notices](docs/FRONTEND_THIRD_PARTY_NOTICES.md)
-
-These inventories are being verified against the first public release artifacts. The applicable original license texts and notices remain authoritative.
