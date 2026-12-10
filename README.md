@@ -4,6 +4,8 @@
 
 Operanda brings organizational structure, business processes and everyday work together in one application.
 
+Operanda 0.1.20 supports clear assignment briefs, review of submissions and decisions, safer concurrent updates and multiple attachments.
+
 ## Capabilities
 
 - **Organization Designer** — define organizational units, positions, responsibilities and assignments.
@@ -14,7 +16,8 @@ Operanda supports self-hosted deployment and an English, Russian and Turkish use
 
 ## Resources
 
-- [Releases and downloads](https://github.com/Cortex-Suite-Team/operanda/releases)
+- [Download Operanda 0.1.20](https://github.com/Cortex-Suite-Team/operanda/releases/tag/v0.1.20)
+- [All releases and downloads](https://github.com/Cortex-Suite-Team/operanda/releases)
 - [User Guide — Quick Start and everyday work](docs/user-guide/USER_GUIDE.md)
 - [Administration Guide — installation and maintenance](docs/admin-guide/ADMINISTRATION_GUIDE.md)
 - [Integration Guide — REST API and external applications](docs/integration-guide/INTEGRATION_GUIDE.md)
