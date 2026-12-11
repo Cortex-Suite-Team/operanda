@@ -1,6 +1,6 @@
 # Operanda User Guide
 
-**Version 0.1.20 · English**
+**Version 0.1.21 · English**
 
 Operanda helps you organize a team, assign work, and see what has been done. You can start with direct assignments today and design repeatable business processes later. No process design is needed to issue a direct assignment.
 
@@ -212,6 +212,14 @@ A task waiting for assignment is not a shared pool task. An authorized manager m
 
 For genuinely shared Pool work, use **Pull next task**. You can pull only when your personal backlog is empty and you have free WIP capacity. Do not select arbitrary items from the Pool. For Automatic allocation, Operanda selects an eligible person. In every case, the WIP limit controls work in progress.
 
+### Return work to the Pool for a later time
+
+When the next stage goes to a Pool, the completion form shows an optional **Do not start before** date and time, in your profile time zone. Use it when the work cannot continue before a known moment, for example when a client asked to be called back on Tuesday at 10:00.
+
+Example of a repeated contact: the process designer adds a transition from the **Contact** stage back to itself (for example, **Call back later**) and gives that stage Pool allocation for the assistants' position. After the call the assistant chooses **Call back later**, sets **Do not start before** and clicks **Complete**. The same task returns to the Pool of the position. It stays visible there with the mark **From …**, but **Pull next task** skips it until that time and gives other ready work instead. From that moment any assistant pulls it as usual. It is not reserved for the person who set the date.
+
+**Do not start before** is not a deadline. A deadline or stage deadline is a commitment and is reported as overdue when missed; **Do not start before** only says when the work may be taken. Setting it does not move any deadline, and a stage timer or event still works as designed, so do not give such a stage a timer that contradicts the date. The field appears only when the next stage goes to a Pool; it is not available for direct assignments or for stages assigned to a particular person, and the server rejects it there.
+
 ## Find completed work and monitor performance
 
 Use **Workspace → Archive** to find completed or cancelled work, including tasks no longer shown on the board. Select the appropriate workspace view first, then filter by closing dates, name, responsible person or stage executor, initiator, process and status. Click **Apply** and open a matching record. Access depends on your role and permissions.
@@ -230,7 +238,7 @@ Open **Profile** using the icon in the upper right. Set your display name, langu
 | --- | --- |
 | I cannot issue an assignment. | Choose your own appointed position in the Executor selector. Check the administrative manager or additional assignment authority, and that the colleague is connected. |
 | A colleague is not receiving tasks. | Check the appointment and connection status in Users; send or repeat the invitation if needed. |
-| I cannot start work or pull a task. | Check your WIP limit; for Pool work, finish or start the items already in your personal backlog first. |
+| I cannot start work or pull a task. | Check your WIP limit; for Pool work, finish or start the items already in your personal backlog first. Pool tasks marked **From …** can be pulled only from that time. |
 | A process is missing from New task. | Check that it is published, the trigger is active and your position is among its Generator positions. |
 | A task is waiting for assignment. | An eligible person must occupy the target position; an authorized manager can assign the waiting stage. |
 | I cannot save after another person edited the assignment. | Refresh, review the current data and continue or discard the old draft as appropriate. |

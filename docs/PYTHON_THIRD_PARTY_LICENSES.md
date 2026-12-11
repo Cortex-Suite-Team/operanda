@@ -1,8 +1,8 @@
 # Python third-party licenses
 
-> **Publication status:** This is the existing development-repository notice for the Operanda 0.1.16 release candidate. Verification against the final distributed artifacts and dependency inventory is pending. Third-party components retain their own licenses.
+**Documented residual risk (OWNER exception for 0.1.17):** `psycopg-binary` 3.3.9 declares `LGPL-3.0-only`; its upstream package license and notices are retained unchanged. Its wheel also bundles 14 native libraries. Their individual licenses, corresponding sources, and notice obligations have not been confirmed here. The package license does not establish coverage for those libraries, and this inventory does not claim their obligations are complete. The OWNER explicitly excluded this specific unresolved item from the internal release gate in [Issue #25](https://github.com/TimurKady/operanda/issues/25#issuecomment-7581059065). This is a documented exception and residual risk, not a compliance finding.
 
-Generated from the installed package metadata of the exact `requirements.lock` environment at the earlier license inventory review (`python:3.12.12-slim` base). Metadata summary, not legal advice; the license files shipped inside each installed distribution (`site-packages/*.dist-info/`) are authoritative and are preserved in the image. LGPL components (psycopg, psycopg-binary, python-crontab) are used unmodified as separately installed, replaceable Python packages.
+Generated from the installed package metadata of the exact `requirements.lock` environment in the release image (`python:3.12.12-slim` base, Issue #6). Metadata summary; license files shipped inside each installed distribution (`site-packages/*.dist-info/`) are preserved in the image. LGPL components (psycopg, psycopg-binary, python-crontab) are used unmodified as separately installed, replaceable Python packages. The upstream `psycopg-binary` wheel is retained without stripping its bundled license or notice files.
 
 | Package | Version | License (from installed package metadata) |
 |---|---|---|
@@ -46,6 +46,7 @@ Generated from the installed package metadata of the exact `requirements.lock` e
 | openpyxl | 3.1.5 | MIT License |
 | packaging | 26.4 | Apache-2.0 OR BSD-2-Clause |
 | pillow | 13.0.0 | MIT-CMU |
+| piicrypt | 1.0.0 | Elastic License 2.0; the OWNER authorized distribution as part of Operanda. The license is included with the installed distribution. |
 | prompt_toolkit | 3.0.53 | BSD License |
 | psycopg | 3.3.9 | LGPL-3.0-only |
 | psycopg-binary | 3.3.9 | LGPL-3.0-only |

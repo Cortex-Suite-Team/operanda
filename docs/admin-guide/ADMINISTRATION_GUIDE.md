@@ -1,6 +1,6 @@
 # Operanda Administration Guide
 
-**Version 0.1.20 · English**
+**Version 0.1.21 · English**
 
 This guide is for the person who installs and maintains a self-hosted Operanda instance. For organizing a company, inviting employees and assigning work, see the [User Guide](../user-guide/USER_GUIDE.md).
 
@@ -36,14 +36,14 @@ Google sign-in is optional. A Cortex Suite installation is not required.
 
 ### 2. Download and install
 
-Obtain the versioned Linux distribution archive and its matching SHA-256 checksum from the [Releases page](https://github.com/Cortex-Suite-Team/operanda/releases) or your authorized distribution source. These instructions describe version 0.1.20; check which release is available before downloading. Use the distribution archive, not GitHub's automatically generated source ZIP or tarball.
+Obtain the versioned Linux distribution archive and its matching SHA-256 checksum from the [Releases page](https://github.com/Cortex-Suite-Team/operanda/releases) or your authorized distribution source. These instructions describe version 0.1.21; check which release is available before downloading. Use the distribution archive, not GitHub's automatically generated source ZIP or tarball.
 
-Put both files in the same directory. The example below uses the 0.1.20 package name:
+Put both files in the same directory. The example below uses the 0.1.21 package name; `REVISION` stands for the 12-character revision in the actual filename:
 
 ```sh
-sha256sum -c operanda-0.1.20-a55c036fa0b9-linux-x86_64.tar.gz.sha256
-tar -xzf operanda-0.1.20-a55c036fa0b9-linux-x86_64.tar.gz
-cd operanda-0.1.20-a55c036fa0b9
+sha256sum -c operanda-0.1.21-REVISION-linux-x86_64.tar.gz.sha256
+tar -xzf operanda-0.1.21-REVISION-linux-x86_64.tar.gz
+cd operanda-0.1.21-REVISION
 tar -xzf operanda-*-deploy.tar.gz
 cd deploy
 sudo sh install.sh ..
@@ -51,7 +51,7 @@ sudo sh install.sh ..
 
 Stop if a checksum fails. Keep the extracted release manifest, checksums, deployment archive and image archive together. For another version, substitute its actual filenames and directory.
 
-The installer asks for the domain, TLS files, administrator network, SMTP settings and optional Google credentials. It creates secrets, verifies the package, loads the image, starts the services and applies migrations. Accept the offer to create a system administrator account. Check your inbox when the installer sends its test message.
+The installer asks for the domain, TLS files, administrator network, SMTP settings and optional Google credentials. It creates secrets, verifies the package, loads the image, starts the services and applies migrations. Accept the offer to create a system administrator account. Check your inbox when the installer sends its test message. When asked, give the path of the public backup certificate so that updates from the console can take encrypted backups; see [Install the updater](#install-the-updater).
 
 If setup stops, correct the reported error and rerun the same installation command. Do not delete volumes to retry. Once installation is complete, use `configure.sh` rather than `install.sh` to change settings.
 
@@ -78,9 +78,10 @@ Open `https://your-domain.example/admin/` from the IP/network allowed at install
 | Email | Configure SMTP and send a test message |
 | Authentication | Control public registration and Google sign-in |
 | System | View version, public URL and supplied documentation |
+| Updates | See the installed and available version, check for updates and install an update |
 | Backups | View available backup status; perform actual backup and restore on the server |
 
-The screenshots below are from a synthetic demonstration instance. The example email addresses and organizations are fictional. Some images were captured on an earlier version of the console; follow the instructions for 0.1.20.
+The screenshots below are from a synthetic demonstration instance. The example email addresses and organizations are fictional. Some images were captured on an earlier version of the console; follow the instructions for 0.1.21.
 
 Organization Administration in the main application is not system administrator access. Give people only the access they need.
 
@@ -222,31 +223,110 @@ Periodically restore a backup in a separate project. A checksum proves file inte
 
 ## Update or roll back
 
-### Update to a new version
+From version 0.1.21, a system administrator updates Operanda from the administration console. A small host component, the **updater**, does the server-side work. Install it once per server, as described below; after that, no shell access is needed for routine updates.
 
-1. Read the release notes. Download and verify the new distribution archive and unpack it into a separate release directory.
-2. From the **existing installed deploy directory**, create and verify a fresh encrypted backup as described above. Retain the original keys and the previous image.
-3. With the backup environment variables set, run:
+### How updates work
+
+- Once a day, and when an administrator clicks **Check for updates**, the updater reads the public release channel of `Cortex-Suite-Team/operanda` on GitHub. It considers only published releases that carry a signed `release.json`. Unsigned, altered, draft, pre-release and older releases are ignored. A release that requires an intermediate version first is shown as blocked.
+- When a newer version is available, **every** system administrator sees a notice at the top of the console. Any of them can start the update; no coordination is needed.
+- An update is an operation of the instance, not of a browser session. If several administrators click at the same time, exactly one update runs, and all of them see the same progress, who started it and the result. The update continues if the initiator signs out or closes the browser.
+- The updater runs these stages: download; signature and checksum verification; pre-flight checks (free space, configuration, image and migrations); maintenance mode; encrypted backup; installation of the new deployment files; database migration; restart; health checks. During maintenance, which usually lasts a few minutes, visitors see an "Operanda is being updated" page, and the console reconnects automatically.
+- After a successful update, the notice disappears for all administrators, and **Admin → Updates** and **System** show the new version.
+- Your settings, data, uploaded files, secrets, TLS files and administrator network are preserved. Keep local changes only in the supported places below; the updater replaces the supplied deployment files.
+
+| Local customization | Where to put it |
+| --- | --- |
+| Extra Compose settings (for example, attaching nginx to another network) | `deploy/compose.override.yaml` |
+| Extra nginx directives inside the Operanda server block (for example, `set_real_ip_from`) | `deploy/nginx/local.d/*.conf` |
+| Administrator network | `deploy/nginx/admin-allow.conf`, written by `install.sh` and `configure.sh` |
+
+The supplied scripts and the updater include `compose.override.yaml` automatically. When you run `docker compose ... up` yourself, add `-f compose.override.yaml` after `-f compose.prod.yaml`; otherwise the containers are recreated without your settings.
+
+If a supplied deployment file was edited by hand, the update stops at the pre-flight checks and names the file. Move the change to one of these places, restore the supplied file, and start the update again.
+
+### Install the updater
+
+New installations: `install.sh` installs the updater at the end of setup and asks for the public backup certificate, `backup-recipient.pem`. The updater needs this certificate because it takes an encrypted backup before every update; see [Set up backups](#set-up-backups). If you skipped that step, run the command below from the installed `deploy` directory:
 
 ```sh
-sh deploy.sh /path/to/unpacked-new-release
+sudo python3 updater.py install --backup-cert /secure/backup-recipient.pem --backup-dir /srv/operanda/backups
 ```
 
-The deployment script verifies the release checksums, loads the new image, attempts a pre-deployment backup, records the previous image, runs migrations and starts Operanda services. Check its output and do not proceed if any backup or migration step fails. Make the independently verified backup in step 2 even when the script also takes one.
+**Existing installations of 0.1.20 or earlier:** perform the first update to 0.1.21 from the server. This one-time update also installs the updater. Then:
 
-Do not run the first-install command again, delete volumes or overwrite `prod.env` and `secrets/` with fresh defaults. Keep the installed deployment scripts; check the release's instructions for any required deployment-kit changes.
+1. Download and verify the 0.1.21 distribution, then unpack it into a separate directory as in [Download and install](#2-download-and-install). Do not unpack it over the installed `deploy` directory.
+2. Move any local change of supplied deployment files into `compose.override.yaml` or `nginx/local.d/` as described above.
+3. Make and verify an encrypted backup, as in [Set up backups](#set-up-backups).
+4. From any directory, run the new release's updater against the **installed** deployment directory. Use your actual paths:
 
-After the update, verify the health endpoint, version in Admin → System, login, one mail delivery and a representative task workflow. Confirm that the background services are running.
+```sh
+sudo python3 /path/to/operanda-0.1.21-REVISION/deploy/updater.py \
+  --deploy-dir /srv/operanda/deploy bootstrap \
+  --release /path/to/operanda-0.1.21-REVISION \
+  --backup-cert /secure/backup-recipient.pem \
+  --backup-dir /srv/operanda/backups
+```
+
+`bootstrap` performs the same checks, encrypted backup, migration, health check and automatic rollback as a console update. It then installs the updater's systemd units: `operanda-updater-PROJECT.path`, `operanda-updater-PROJECT.service` and `operanda-update-check-PROJECT.timer`. `PROJECT` is the `OPERANDA_PROJECT` value from `prod.env`, `operanda` by default. Later versions are installed from the console.
+
+The updater's own settings are in `deploy/updater.conf` (root only). Its state and log are in `deploy/state/updater/`. To see the current state, run these commands from the installed `deploy` directory:
+
+```sh
+sudo python3 updater.py status
+sudo tail -n 50 state/updater/updater.log
+```
+
+### Update from the console
+
+1. Make sure a recent verified backup exists and that a maintenance window of a few minutes is acceptable.
+2. Open **Admin → Updates**. Read the release notes of the available version.
+3. Confirm that Operanda will be unavailable for a few minutes, then click **Update to X.Y.Z**.
+4. Keep the page open, or come back later. Any system administrator can follow the progress.
+5. After success, check sign-in, one email, and a representative task.
+
+**Check for updates** asks the updater to read the release channel immediately. If the channel cannot be reached, for example because of a GitHub rate limit, the page says that the check failed. A failed check does not mean that no update exists; the next automatic check retries.
+
+### If an update fails
+
+The console shows the failed stage and the reason to all administrators.
+
+- **Failure before the new files are installed** (download, verification, pre-flight checks, backup): the instance is unchanged. Operanda restarts on the previous version.
+- **Failure after installation, when no migration of the new version has been applied:** the updater restores the previous deployment files, `prod.env` and image automatically, and Operanda runs the previous version again.
+
+In both cases, fix the reported cause (for example, free disk space), then click **Update** again.
+
+- **Failure after database migrations of the new version were applied:** automatic rollback is not safe. Operanda **stays in maintenance**, and the console shows "Update failed: the instance needs recovery". Recover as follows:
+  1. Read `state/updater/updater.log` and the deployment output to find the cause.
+  2. Bring the private backup key from its offline location. Restore the pre-update backup together with the previous image; the backup path is shown in the console and in `state/predeploy-backup`:
+
+     ```sh
+     sudo sh rollback.sh --restore /secure/backup-private.pem
+     ```
+
+  3. Remove the private key from the server. Check sign-in and data. Data written after the pre-update backup is lost; because the instance was in maintenance, normally nothing is lost.
+  4. When the cause is fixed, or a corrected release is published, start the update again from the console.
+
+If the server or the updater stops during an update, the updater resumes on the next start: it confirms a completed installation or applies the rules above. Never delete `state/deploy.lock` or the files in `state/updater/` while an update is running.
+
+### Update manually
+
+You can still update from the server, for example on a host without the updater. From the installed `deploy` directory, with a verified backup and the backup variables set:
+
+```sh
+sudo sh deploy.sh /path/to/unpacked-new-release
+```
+
+Manual and console updates share one lock, so only one of them can run at a time. Do not run the first-install command against an existing instance. Do not delete volumes, and do not overwrite `prod.env` or `secrets/` with fresh defaults.
 
 ### Roll back
 
-If the earlier application image is compatible with the current database schema, the supplied script can return to the previously recorded image:
+If the earlier application image is compatible with the current database schema, return to the previously recorded image:
 
 ```sh
-sh rollback.sh
+sudo sh rollback.sh
 ```
 
-Do not assume that an older image can read a database after a migration. If the database must also be restored, follow the recovery procedure using the backup and matching application version. An in-place restore replaces current data: changes made after the selected backup are lost. Verify the recovery plan and backup before changing the live installation.
+Do not assume that an older image can read a database after a migration. If the database must also be restored, use `rollback.sh --restore` with the pre-update backup, or follow [Restore a backup](#restore-a-backup). An in-place restore replaces current data: changes made after the selected backup are lost.
 
 ## Restore a backup
 
@@ -312,6 +392,8 @@ Check the health endpoint, login and normal task execution. Document which backu
 | A user can sign in but cannot issue tasks | Check organization access, the person's appointment, selected position and assignment authority in the main application. |
 | Tasks or notifications stop progressing | Check app, worker, beat, RabbitMQ and Redis status and recent logs. |
 | The backup status is unknown | Check the host's backup job, encrypted files and checksums; perform a restore drill. |
-| A new version fails | Inspect deployment and migration output. Roll back only if schema-compatible; otherwise recover from the verified backup. |
+| An update is not offered | Open Admin → Updates: check the last release check and its error. On the server, run `sudo python3 updater.py status` and check that the updater timer is active (`systemctl status operanda-update-check-PROJECT.timer`). |
+| Updates says the host updater is not installed | Install it once, see [Install the updater](#install-the-updater). |
+| An update fails | Read the reason in Admin → Updates and `state/updater/updater.log`. Fix the cause and retry. If the instance needs recovery, follow [If an update fails](#if-an-update-fails). |
 
 For normal operations, use the application and the supplied deployment tools. Do not edit task states, permission tables or encrypted identity records directly in PostgreSQL.

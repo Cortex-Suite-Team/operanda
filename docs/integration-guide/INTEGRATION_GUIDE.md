@@ -1,10 +1,10 @@
 # Operanda Integration Guide
 
-**Version 0.1.20 · REST API v1 · English**
+**Version 0.1.21 · REST API v1 · English**
 
 Operanda can be integrated with external applications and software executors through its authenticated HTTP API. Use it to issue assignments, launch published business processes, receive work, return results and subscribe to task events.
 
-This guide covers the implemented API of version 0.1.20. It does not require Cortex Suite. Native Cortex digital-worker integration and its deployment procedure are outside the scope of this edition.
+This guide covers the implemented API of version 0.1.21. It does not require Cortex Suite. Native Cortex digital-worker integration and its deployment procedure are outside the scope of this edition.
 
 For installation and accounts, see the [Administration Guide](../admin-guide/ADMINISTRATION_GUIDE.md). For positions, assignment authority and process design, see the [User Guide](../user-guide/USER_GUIDE.md).
 
@@ -12,6 +12,7 @@ For installation and accounts, see the [Administration Guide](../admin-guide/ADM
 
 - [Connect to Operanda](#connect-to-operanda)
 - [Discover your organization and actors](#discover-your-organization-and-actors)
+- [Import people and appointments](#import-people-and-appointments)
 - [Create and execute a direct assignment](#create-and-execute-a-direct-assignment)
 - [Launch and execute a business process](#launch-and-execute-a-business-process)
 - [Read tasks and exchange files](#read-tasks-and-exchange-files)
@@ -23,13 +24,13 @@ For installation and accounts, see the [Administration Guide](../admin-guide/ADM
 
 The base URL is your installed instance, for example `https://operanda.example.com/api/v1`. Use HTTPS and verify the server certificate.
 
-Your instance provides the OpenAPI schema at `/api/v1/schema/` and interactive API documentation at `/api/v1/docs/`. For the task and organization API requests below, authenticate as described in this guide. The schema describes the routes; this guide supplies the operation-specific command payloads, which are not fully enumerated by the generic command-envelope schema.
+Your instance provides the OpenAPI schema at `/api/v1/schema/` and interactive API documentation at `/api/v1/docs/`. For the task and organization API requests below, authenticate as described in this guide. The schema validates without errors or warnings and describes the routes; this guide supplies the operation-specific command payloads, which are not fully enumerated by the generic command-envelope schema.
 
 ### Create an API key
 
 An API key belongs to a User account. Create a dedicated, active account for each external application or software executor where practical. Assign it only the relevant organization permissions and working positions. A key is not an organization administrator, a position or a system-wide service credential.
 
-In 0.1.20, key provisioning requires an administrator with server access; there is no key-management screen or public issuance endpoint in the instance console.
+In 0.1.21, key provisioning requires an administrator with server access; there is no key-management screen or public issuance endpoint in the instance console.
 
 From the existing deployment directory, open an administrative Django shell:
 
@@ -136,6 +137,16 @@ Useful discovery endpoints (paths relative to `/api/v1`):
 
 The direct-tasks response has an `actors` mapping: each issuing Executor ID maps to a list of eligible assignee Executor IDs. Use this mapping rather than guessing who can receive a direct assignment. The server checks authority again at creation.
 
+## Import people and appointments
+
+An account with Administration permission in the organization can prepare people on positions in bulk: `/organizations/{org}/executor-import/`. Import creates prepared people and their appointments, never accounts, invitations or emails; invitations are sent later from **Users** in the main application.
+
+1. `GET /organizations/{org}/executor-import/?filetype=xlsx` returns a template with this organization's positions; without `filetype=xlsx` it returns CSV with the header `email,executor_name,position_id` (UTF-8, comma separator). `email` may be empty; `position_id` is a position UUID of this organization.
+2. Preview: `POST` the file as `multipart/form-data` in the field `file` (CSV or XLSX, at most 1 MiB and 500 rows). Nothing is written. The response contains `rows`, a per-row `results` list (`ready`, `update`, `duplicate` or `invalid` with an `error`), and a signed `token` valid for 30 minutes.
+3. Confirm: `POST` a JSON command `{"command_id": "<new UUID>", "data": {"rows": <rows from the preview>, "token": "<token>"}}`. The server checks the rows again under the organization lock and either applies all of them or none (`import_invalid_rows`). The response lists `results` with `added`, `awaiting`, `updated` or `duplicate` per row.
+
+Changed rows or an expired token are rejected with `import_preview_expired`; preview again. The exact request and response schemas are in `/api/v1/schema/` (operations `executor_import_template` and `executor_import`).
+
 ## Create and execute a direct assignment
 
 A direct assignment is personal work issued by an authorized manager to an assignee. It needs a name, meaningful content and the assignee. No process or trigger needs to be created first.
@@ -157,7 +168,7 @@ POST `/organizations/{org}/direct-tasks/` with an envelope containing the follow
 
 The name (up to 200 characters), description (up to 20,000 characters, nonblank) and assignee are required. The optional criteria are an array of up to 50 strings, each up to 500 characters. Priority is 1 = Low, 2 = Normal (default), 3 = High. Optional fields also include `deadline` (ISO 8601 with an explicit timezone offset, or null) and `parent_id`.
 
-The legacy Initiative trigger also requires nonblank description in 0.1.20. New integrations should use direct-tasks instead.
+The legacy Initiative trigger also requires nonblank description in 0.1.21. New integrations should use direct-tasks instead.
 
 A successful response is a task summary including its `id`, `revision` and `status`. It does not mean the assignee has started work.
 
@@ -311,6 +322,10 @@ For a stage with a single permitted route to Final, example completion data is:
 
 If routing requires an explicit choice, supply a current allowed `transition_id`. For a next Direct position stage, also supply the appropriate `direct_executor_id` and stage_assignment confirmation. The task detail's `transitions[].stage` describes candidate targets. Server-side conditions are evaluated with submitted values, so the actual target may change.
 
+To return the work to a Pool from a given moment ("do not start before", since 0.1.21), add `available_at` to `complete`: an ISO 8601 date-time with an explicit offset, for example `"2026-12-15T10:00:00+03:00"`. It is allowed only for a normal completion of a business-process stage whose actual next stage is a working stage with effective Pool allocation (`transitions[].stage.allocation` = 2), including a transition back to the same stage. Do not combine it with `direct_executor_id`. A value without an offset or not a date-time is rejected with `invalid_available_at`; a final, Direct, Automatic or initiator stage, a business error and a direct assignment are rejected with `available_at_requires_pool_stage`. Nothing is saved on a rejection. A past or current moment means available at once; `null` or omission keeps the previous behaviour.
+
+The value is stored in UTC and returned as `available_at` in task summaries and details. Until then Pull skips the task (`pool_empty` if nothing else is ready) and it cannot be moved into a personal Backlog (`task_not_available_yet`); redistributing it into the same Pool keeps the date. A successful Pull, any new stage entry (including event and timer transitions) and cancellation clear it; the `state.changed` history event (`TRANSITION`) and the Pull `ASSIGNED` event keep the date in `available_at`. No background job changes the task when the moment comes: the next Pull simply finds it. `available_at` is not a deadline and does not move `deadline` or `state_deadline`.
+
 Use `values` to save intermediate process fields without completing a stage. Its payload accepts `values` (object) and `unset` (list of attribute names to clear). The same field cannot be both set and unset. Preserve the precision of decimal and large integer fields rather than coercing them to floating-point values.
 
 The `fail` operation is for technical execution failure, requires execution_id and a nonempty comment, and follows the existing retry/assignment rules. It is not a negative business result. Use the normal or configured error route for business outcomes.
@@ -342,7 +357,7 @@ The status codes are:
 | 4 | Done |
 | 5 | Cancelled |
 
-Under review is a projection of the current stage, not a sixth status. For direct assignments, use `brief.stage` and role flags; use `review` and `awaiting_assignment` when interpreting summaries. Do not assume every status 1 task is pullable.
+Under review is a projection of the current stage, not a sixth status. For direct assignments, use `brief.stage` and role flags; use `review` and `awaiting_assignment` when interpreting summaries. Do not assume every status 1 task is pullable: a Pool task with a future `available_at` cannot be pulled before that moment.
 
 ### Upload materials and results
 
@@ -449,7 +464,7 @@ Validation responses can contain field errors or a code; conflict responses can 
 
 The command mechanism records successful operations by command UUID and request fingerprint. An identical replay can return the stored response, subject to current authorization. A different payload or operation with the same UUID can be rejected. A replay may also fail if the actor's access or assignment has since changed; do not interpret every rejected replay as proof that the original command failed.
 
-On stale_task_revision or stale_execution, fetch the current task, confirm the current actor and attempt, review changed requirements, and only then create a new logical command. Never replace the revision on an old draft and resubmit it blindly. On wip_limit_reached or backlog_must_be_empty, wait for capacity or complete existing work rather than looping aggressively.
+On stale_task_revision or stale_execution, fetch the current task, confirm the current actor and attempt, review changed requirements, and only then create a new logical command. Never replace the revision on an old draft and resubmit it blindly. On wip_limit_reached or backlog_must_be_empty, wait for capacity or complete existing work rather than looping aggressively. On pool_empty, retry later; deferred Pool work becomes available at its `available_at`.
 
 External side effects (payments, email or changes to another application) have their own failure and retry semantics. Use your own durable operation identifiers and verify their outcomes. Operanda command idempotency does not make an external action exactly-once.
 
