@@ -4,7 +4,7 @@
 
 Operanda brings organizational structure, business processes and everyday work together in one application.
 
-Operanda 0.1.21 adds one-click updates from the administration console and work in a Pool that becomes available from a given time.
+Operanda 0.1.22 lets a business process launched by hand start its first Pool stage only after a chosen delay.
 
 ## Capabilities
 
@@ -16,7 +16,7 @@ Operanda supports self-hosted deployment and an English, Russian and Turkish use
 
 ## Resources
 
-- [Download Operanda 0.1.21](https://github.com/Cortex-Suite-Team/operanda/releases/tag/v0.1.21)
+- [Download Operanda 0.1.22](https://github.com/Cortex-Suite-Team/operanda/releases/tag/v0.1.22)
 - [All releases and downloads](https://github.com/Cortex-Suite-Team/operanda/releases)
 - [User Guide — Quick Start and everyday work](docs/user-guide/USER_GUIDE.md)
 - [Administration Guide — installation and maintenance](docs/admin-guide/ADMINISTRATION_GUIDE.md)

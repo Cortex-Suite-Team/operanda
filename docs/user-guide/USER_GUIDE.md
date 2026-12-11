@@ -1,6 +1,6 @@
 # Operanda User Guide
 
-**Version 0.1.21 · English**
+**Version 0.1.22 · English**
 
 Operanda helps you organize a team, assign work, and see what has been done. You can start with direct assignments today and design repeatable business processes later. No process design is needed to issue a direct assignment.
 

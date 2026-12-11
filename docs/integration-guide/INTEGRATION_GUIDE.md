@@ -1,10 +1,10 @@
 # Operanda Integration Guide
 
-**Version 0.1.21 · REST API v1 · English**
+**Version 0.1.22 · REST API v1 · English**
 
 Operanda can be integrated with external applications and software executors through its authenticated HTTP API. Use it to issue assignments, launch published business processes, receive work, return results and subscribe to task events.
 
-This guide covers the implemented API of version 0.1.21. It does not require Cortex Suite. Native Cortex digital-worker integration and its deployment procedure are outside the scope of this edition.
+This guide covers the implemented API of version 0.1.22. It does not require Cortex Suite. Native Cortex digital-worker integration and its deployment procedure are outside the scope of this edition.
 
 For installation and accounts, see the [Administration Guide](../admin-guide/ADMINISTRATION_GUIDE.md). For positions, assignment authority and process design, see the [User Guide](../user-guide/USER_GUIDE.md).
 
@@ -30,7 +30,7 @@ Your instance provides the OpenAPI schema at `/api/v1/schema/` and interactive A
 
 An API key belongs to a User account. Create a dedicated, active account for each external application or software executor where practical. Assign it only the relevant organization permissions and working positions. A key is not an organization administrator, a position or a system-wide service credential.
 
-In 0.1.21, key provisioning requires an administrator with server access; there is no key-management screen or public issuance endpoint in the instance console.
+In 0.1.22, key provisioning requires an administrator with server access; there is no key-management screen or public issuance endpoint in the instance console.
 
 From the existing deployment directory, open an administrative Django shell:
 
@@ -168,7 +168,7 @@ POST `/organizations/{org}/direct-tasks/` with an envelope containing the follow
 
 The name (up to 200 characters), description (up to 20,000 characters, nonblank) and assignee are required. The optional criteria are an array of up to 50 strings, each up to 500 characters. Priority is 1 = Low, 2 = Normal (default), 3 = High. Optional fields also include `deadline` (ISO 8601 with an explicit timezone offset, or null) and `parent_id`.
 
-The legacy Initiative trigger also requires nonblank description in 0.1.21. New integrations should use direct-tasks instead.
+The legacy Initiative trigger also requires nonblank description in 0.1.22. New integrations should use direct-tasks instead.
 
 A successful response is a task summary including its `id`, `revision` and `status`. It does not mean the assignee has started work.
 
@@ -297,6 +297,8 @@ The values are examples: use the selected process's actual attribute names and t
 Allocation is 1 = Direct, 2 = Pool, 3 = Automatic. When a directly allocated position stage needs a person, use a candidate from the actual target stage. Do not provide a person for a Pool or Automatic position stage merely because the position has employees. The process and its position determine allocation unless an allowed override is supplied.
 
 Use `stage_assignment: "choose"` with the selected `direct_executor_id` when confirming a Direct stage choice. If there are no candidates, use `stage_assignment: "wait"` without an executor ID to confirm waiting, subject to server validation. Headless clients may omit this confirmation contract; a Direct stage without a bound or explicit executor can wait for assignment. Such a task is not pullable Pool work.
+
+To make the first stage available only after a period ("start no earlier than in", since 0.1.22), add `available_after`: a whole number of seconds from 0 to 31 622 400 (366 days). The server sets the stage's `available_at` to the moment of launch plus this period; after that the task behaves exactly like one returned to the Pool with `available_at` (see [Execute a process stage](#execute-a-process-stage) below). It is allowed only when the first stage the launch actually enters is a working stage with effective Pool allocation (`initial_targets[].allocation` = 2, or `allocation: 2` supplied); do not combine it with `direct_executor_id`. A negative, fractional, non-numeric or larger value is rejected with `invalid_available_after`; a Direct, Automatic, initiator or final first stage and a direct assignment are rejected with `available_at_requires_pool_stage`. No task is created on a rejection. `0`, `null` or omission keeps the previous behaviour. A retry with the same `command_id` returns the original task and does not recount the moment.
 
 If a 409 response indicates a changed target or missing stage executor, read the returned `stage` information, refresh the task or launch metadata and select a valid candidate. Do not reuse the stale choice.
 

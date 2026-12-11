@@ -1,6 +1,6 @@
 # Operanda Administration Guide
 
-**Version 0.1.21 · English**
+**Version 0.1.22 · English**
 
 This guide is for the person who installs and maintains a self-hosted Operanda instance. For organizing a company, inviting employees and assigning work, see the [User Guide](../user-guide/USER_GUIDE.md).
 
@@ -36,14 +36,14 @@ Google sign-in is optional. A Cortex Suite installation is not required.
 
 ### 2. Download and install
 
-Obtain the versioned Linux distribution archive and its matching SHA-256 checksum from the [Releases page](https://github.com/Cortex-Suite-Team/operanda/releases) or your authorized distribution source. These instructions describe version 0.1.21; check which release is available before downloading. Use the distribution archive, not GitHub's automatically generated source ZIP or tarball.
+Obtain the versioned Linux distribution archive and its matching SHA-256 checksum from the [Releases page](https://github.com/Cortex-Suite-Team/operanda/releases) or your authorized distribution source. These instructions describe version 0.1.22; check which release is available before downloading. Use the distribution archive, not GitHub's automatically generated source ZIP or tarball.
 
-Put both files in the same directory. The example below uses the 0.1.21 package name; `REVISION` stands for the 12-character revision in the actual filename:
+Put both files in the same directory. The example below uses the 0.1.22 package name; `REVISION` stands for the 12-character revision in the actual filename:
 
 ```sh
-sha256sum -c operanda-0.1.21-REVISION-linux-x86_64.tar.gz.sha256
-tar -xzf operanda-0.1.21-REVISION-linux-x86_64.tar.gz
-cd operanda-0.1.21-REVISION
+sha256sum -c operanda-0.1.22-REVISION-linux-x86_64.tar.gz.sha256
+tar -xzf operanda-0.1.22-REVISION-linux-x86_64.tar.gz
+cd operanda-0.1.22-REVISION
 tar -xzf operanda-*-deploy.tar.gz
 cd deploy
 sudo sh install.sh ..
@@ -81,7 +81,7 @@ Open `https://your-domain.example/admin/` from the IP/network allowed at install
 | Updates | See the installed and available version, check for updates and install an update |
 | Backups | View available backup status; perform actual backup and restore on the server |
 
-The screenshots below are from a synthetic demonstration instance. The example email addresses and organizations are fictional. Some images were captured on an earlier version of the console; follow the instructions for 0.1.21.
+The screenshots below are from a synthetic demonstration instance. The example email addresses and organizations are fictional. Some images were captured on an earlier version of the console; follow the instructions for 0.1.22.
 
 Organization Administration in the main application is not system administrator access. Give people only the access they need.
 
@@ -252,22 +252,24 @@ New installations: `install.sh` installs the updater at the end of setup and ask
 sudo python3 updater.py install --backup-cert /secure/backup-recipient.pem --backup-dir /srv/operanda/backups
 ```
 
-**Existing installations of 0.1.20 or earlier:** perform the first update to 0.1.21 from the server. This one-time update also installs the updater. Then:
+**Existing installations of 0.1.20 or earlier:** perform the first update to 0.1.21 or later from the server. This one-time update also installs the updater. Then:
 
-1. Download and verify the 0.1.21 distribution, then unpack it into a separate directory as in [Download and install](#2-download-and-install). Do not unpack it over the installed `deploy` directory.
+1. Download and verify the 0.1.22 distribution, then unpack it into a separate directory as in [Download and install](#2-download-and-install). Do not unpack it over the installed `deploy` directory.
 2. Move any local change of supplied deployment files into `compose.override.yaml` or `nginx/local.d/` as described above.
 3. Make and verify an encrypted backup, as in [Set up backups](#set-up-backups).
 4. From any directory, run the new release's updater against the **installed** deployment directory. Use your actual paths:
 
 ```sh
-sudo python3 /path/to/operanda-0.1.21-REVISION/deploy/updater.py \
+sudo python3 /path/to/operanda-0.1.22-REVISION/deploy/updater.py \
   --deploy-dir /srv/operanda/deploy bootstrap \
-  --release /path/to/operanda-0.1.21-REVISION \
+  --release /path/to/operanda-0.1.22-REVISION \
   --backup-cert /secure/backup-recipient.pem \
   --backup-dir /srv/operanda/backups
 ```
 
 `bootstrap` performs the same checks, encrypted backup, migration, health check and automatic rollback as a console update. It then installs the updater's systemd units: `operanda-updater-PROJECT.path`, `operanda-updater-PROJECT.service` and `operanda-update-check-PROJECT.timer`. `PROJECT` is the `OPERANDA_PROJECT` value from `prod.env`, `operanda` by default. Later versions are installed from the console.
+
+**Limitation.** A console update replaces the application, not the updater's systemd units. If a later release changes the units, run `sudo python3 updater.py install --backup-cert CERT --backup-dir DIR` from the new release kit once; the release notes will say so.
 
 The updater's own settings are in `deploy/updater.conf` (root only). Its state and log are in `deploy/state/updater/`. To see the current state, run these commands from the installed `deploy` directory:
 
