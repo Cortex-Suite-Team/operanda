@@ -1,6 +1,6 @@
 # Operanda Administration Guide
 
-**Version 0.1.22 · English**
+**Version 0.1.23 · English**
 
 This guide is for the person who installs and maintains a self-hosted Operanda instance. For organizing a company, inviting employees and assigning work, see the [User Guide](../user-guide/USER_GUIDE.md).
 
@@ -36,14 +36,14 @@ Google sign-in is optional. A Cortex Suite installation is not required.
 
 ### 2. Download and install
 
-Obtain the versioned Linux distribution archive and its matching SHA-256 checksum from the [Releases page](https://github.com/Cortex-Suite-Team/operanda/releases) or your authorized distribution source. These instructions describe version 0.1.22; check which release is available before downloading. Use the distribution archive, not GitHub's automatically generated source ZIP or tarball.
+Obtain the versioned Linux distribution archive and its matching SHA-256 checksum from the [Releases page](https://github.com/Cortex-Suite-Team/operanda/releases) or your authorized distribution source. These instructions describe version 0.1.23; check which release is available before downloading. Use the distribution archive, not GitHub's automatically generated source ZIP or tarball.
 
-Put both files in the same directory. The example below uses the 0.1.22 package name; `REVISION` stands for the 12-character revision in the actual filename:
+Put both files in the same directory. The example below uses the 0.1.23 package name; `REVISION` stands for the 12-character revision in the actual filename:
 
 ```sh
-sha256sum -c operanda-0.1.22-REVISION-linux-x86_64.tar.gz.sha256
-tar -xzf operanda-0.1.22-REVISION-linux-x86_64.tar.gz
-cd operanda-0.1.22-REVISION
+sha256sum -c operanda-0.1.23-REVISION-linux-x86_64.tar.gz.sha256
+tar -xzf operanda-0.1.23-REVISION-linux-x86_64.tar.gz
+cd operanda-0.1.23-REVISION
 tar -xzf operanda-*-deploy.tar.gz
 cd deploy
 sudo sh install.sh ..
@@ -81,7 +81,7 @@ Open `https://your-domain.example/admin/` from the IP/network allowed at install
 | Updates | See the installed and available version, check for updates and install an update |
 | Backups | View available backup status; perform actual backup and restore on the server |
 
-The screenshots below are from a synthetic demonstration instance. The example email addresses and organizations are fictional. Some images were captured on an earlier version of the console; follow the instructions for 0.1.22.
+The screenshots below are from a synthetic demonstration instance. The example email addresses and organizations are fictional. Some images were captured on an earlier version of the console; follow the instructions for 0.1.23.
 
 Organization Administration in the main application is not system administrator access. Give people only the access they need.
 
@@ -228,7 +228,7 @@ From version 0.1.21, a system administrator updates Operanda from the administra
 ### How updates work
 
 - Once a day, and when an administrator clicks **Check for updates**, the updater reads the public release channel of `Cortex-Suite-Team/operanda` on GitHub. It considers only published releases that carry a signed `release.json`. Unsigned, altered, draft, pre-release and older releases are ignored. A release that requires an intermediate version first is shown as blocked.
-- When a newer version is available, **every** system administrator sees a notice at the top of the console. Any of them can start the update; no coordination is needed.
+- When a newer version is available, every active system administrator sees a notice in the notification center and at the top of the console, including administrators without an organization assignment. The notification links to **Admin → Updates**; reading it does not mark it read for anyone else. Any system administrator can start the update; no coordination is needed.
 - An update is an operation of the instance, not of a browser session. If several administrators click at the same time, exactly one update runs, and all of them see the same progress, who started it and the result. The update continues if the initiator signs out or closes the browser.
 - The updater runs these stages: download; signature and checksum verification; pre-flight checks (free space, configuration, image and migrations); maintenance mode; encrypted backup; installation of the new deployment files; database migration; restart; health checks. During maintenance, which usually lasts a few minutes, visitors see an "Operanda is being updated" page, and the console reconnects automatically.
 - After a successful update, the notice disappears for all administrators, and **Admin → Updates** and **System** show the new version.
@@ -254,15 +254,15 @@ sudo python3 updater.py install --backup-cert /secure/backup-recipient.pem --bac
 
 **Existing installations of 0.1.20 or earlier:** perform the first update to 0.1.21 or later from the server. This one-time update also installs the updater. Then:
 
-1. Download and verify the 0.1.22 distribution, then unpack it into a separate directory as in [Download and install](#2-download-and-install). Do not unpack it over the installed `deploy` directory.
+1. Download and verify the 0.1.23 distribution, then unpack it into a separate directory as in [Download and install](#2-download-and-install). Do not unpack it over the installed `deploy` directory.
 2. Move any local change of supplied deployment files into `compose.override.yaml` or `nginx/local.d/` as described above.
 3. Make and verify an encrypted backup, as in [Set up backups](#set-up-backups).
 4. From any directory, run the new release's updater against the **installed** deployment directory. Use your actual paths:
 
 ```sh
-sudo python3 /path/to/operanda-0.1.22-REVISION/deploy/updater.py \
+sudo python3 /path/to/operanda-0.1.23-REVISION/deploy/updater.py \
   --deploy-dir /srv/operanda/deploy bootstrap \
-  --release /path/to/operanda-0.1.22-REVISION \
+  --release /path/to/operanda-0.1.23-REVISION \
   --backup-cert /secure/backup-recipient.pem \
   --backup-dir /srv/operanda/backups
 ```
