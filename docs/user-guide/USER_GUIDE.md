@@ -1,6 +1,6 @@
 # Operanda User Guide
 
-**Version 0.1.22 · English**
+**Version 0.1.23 · English**
 
 Operanda helps you organize a team, assign work, and see what has been done. You can start with direct assignments today and design repeatable business processes later. No process design is needed to issue a direct assignment.
 
@@ -181,11 +181,13 @@ Open **Process Designer**. You need Process Design permission.
 1. Click **New process**, enter a name (e.g. Customer enquiry), and click **Create**. The first draft is created automatically.
 2. Add an **Initial** state, two **Working** states and a **Final** state using the state palette. You can click the palette buttons rather than drag them.
 3. Select each working state. Give it a meaningful name and an **Instruction** explaining the work. Set **Assignment** to Position and choose the appropriate position. For a stage that should return to the person who started the task, choose Initiator instead. Leave allocation at the position default unless there is a reason to change it. Save each state.
-4. Connect the states in the order of work. Drag from a state's connection point to the next state, or use **Add transition** and select Source and Target. Give each transition a meaningful name. For a simple process use normal transitions and manual routing.
+4. Connect the states in the order of work. Drag from the right connector of the source state to the left connector of the target state, or use **Transition** and select Source and Target. Give each transition a meaningful name. For a simple process use normal transitions and manual routing.
 5. Open **Triggers → New trigger**. Give the trigger a name, select the Initial state, choose Manual, leave Active checked, and select the **Generator positions** allowed to launch it. Click **Create**.
 6. Click **Check**, fix any reported problems, then click **Publish**.
 
 ![A process diagram in Process Designer](screenshots/04-process-designer/01-process-canvas.png)
+
+Use **Arrange** to place initial states on the left and final states on the right; **Undo layout** restores the previous positions. Select a state to focus on its transitions. Turn **Show labels** off to keep only labels for the selected transition and transitions of the focused state. Select a transition to adjust its curve or label and reset its geometry if needed. These visual changes are saved with the draft and copied when the version is cloned. Check reports structural problems by state name, including unreachable states and working states without a route to a final state; cycles with an exit are allowed.
 
 A process stage is assigned to a position, not permanently to a particular employee. Positions from different units can be used in one process.
 
