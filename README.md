@@ -1,4 +1,4 @@
-![GitHub all releases](https://shields.io)
+![GitHub all releases](https://shields.io/github/downloads/Cortex-Suite-Team/operanda/total)
 
 # Operanda 
 
