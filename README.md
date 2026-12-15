@@ -19,7 +19,7 @@ Operanda supports self-hosted deployment and an English, Russian and Turkish use
 
 ## Resources
 
-- [Download Operanda 0.1.22](https://github.com/Cortex-Suite-Team/operanda/releases/tag/v0.1.22)
+- [Download Operanda](https://github.com/Cortex-Suite-Team/operanda/releases/)
 - [All releases and downloads](https://github.com/Cortex-Suite-Team/operanda/releases)
 - [User Guide — Quick Start and everyday work](docs/user-guide/USER_GUIDE.md)
 - [Administration Guide — installation and maintenance](docs/admin-guide/ADMINISTRATION_GUIDE.md)
