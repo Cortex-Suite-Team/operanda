@@ -7,8 +7,6 @@
 [![Platform](https://img.shields.io/badge/Platform-Linux-475569?logo=linux&logoColor=white)](https://github.com/Cortex-Suite-Team/operanda)
 [![Trust Center](https://img.shields.io/badge/Trust-Center-006D70)](https://operanda.cortexsuite.app/en/trust/)
 
-
-
 # Operanda 
 
 
