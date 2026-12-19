@@ -1,11 +1,13 @@
 ![GitHub all releases](https://shields.io/github/downloads/Cortex-Suite-Team/operanda/total?label=Downloads&color=brightgreen)
 [![Website](https://img.shields.io/badge/Website-Operanda-006D70)](https://operanda.cortexsuite.app/)
-[![Documentation](https://img.shields.io/badge/Documentation-Wiki-006D70)](https://github.com/TimurKady/operanda/wiki)
-[![Release](https://img.shields.io/github/v/release/TimurKady/operanda?color=006D70)](https://github.com/TimurKady/operanda/releases/latest)
-[![License](https://img.shields.io/badge/License-Elastic%202.0-475569)](https://github.com/TimurKady/operanda/blob/main/LICENSE)
-[![Deployment](https://img.shields.io/badge/Deployment-Self--hosted-006D70)](https://github.com/TimurKady/operanda)
-[![Platform](https://img.shields.io/badge/Platform-Linux-475569?logo=linux&logoColor=white)](https://github.com/TimurKady/operanda)
+[![Documentation](https://img.shields.io/badge/Documentation-Wiki-006D70)](https://github.com/Cortex-Suite-Team/operanda/wiki)
+[![Release](https://img.shields.io/github/v/release/Cortex-Suite-Team/operanda?color=006D70)](https://github.com/Cortex-Suite-Team/operanda/releases/latest)
+[![License](https://img.shields.io/badge/License-Elastic%202.0-475569)](https://github.com/Cortex-Suite-Team/operanda/blob/main/LICENSE)
+[![Deployment](https://img.shields.io/badge/Deployment-Self--hosted-006D70)](https://github.com/Cortex-Suite-Team/operanda)
+[![Platform](https://img.shields.io/badge/Platform-Linux-475569?logo=linux&logoColor=white)](https://github.com/Cortex-Suite-Team/operanda)
 [![Trust Center](https://img.shields.io/badge/Trust-Center-006D70)](https://operanda.cortexsuite.app/en/trust/)
+[![Legal](https://img.shields.io/badge/Legal-Documentation-475569)](https://operanda.cortexsuite.app/en/legal/)
+
 
 
 # Operanda 
