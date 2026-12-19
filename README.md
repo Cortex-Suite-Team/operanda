@@ -6,7 +6,6 @@
 [![Deployment](https://img.shields.io/badge/Deployment-Self--hosted-006D70)](https://github.com/Cortex-Suite-Team/operanda)
 [![Platform](https://img.shields.io/badge/Platform-Linux-475569?logo=linux&logoColor=white)](https://github.com/Cortex-Suite-Team/operanda)
 [![Trust Center](https://img.shields.io/badge/Trust-Center-006D70)](https://operanda.cortexsuite.app/en/trust/)
-[![Legal](https://img.shields.io/badge/Legal-Documentation-475569)](https://operanda.cortexsuite.app/en/legal/)
 
 
 
