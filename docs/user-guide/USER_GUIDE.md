@@ -234,21 +234,6 @@ Use **Analytics** in Workspace to review workload, overdue tasks, completions, d
 
 Open **Profile** using the icon in the upper right. Set your display name, language and time zone, and save. Deadlines are displayed according to your personal time zone. Check that it is correct before setting deadlines.
 
-### Receive notifications by email or on your devices
-
-Notifications inside Operanda are always on. In **Profile → Notifications** you can also turn on:
-
-- **By email** — sent to the address shown there: the confirmed address of your account or, if it has none, the personal address at which you accepted your invitation. If you were invited through the mailbox of your position, it receives messages of that organization only, and only while you hold a position with this mailbox; everybody with access to it sees them. If there is no address, the switch is unavailable. After 30 messages in an hour the rest are sent later.
-- **On this device** — sent to this browser even when Operanda is closed. Your browser asks for permission, then a test notification arrives; the device is on once Operanda confirms it. Repeat this on every device you want to use. **Turn off on all devices** stops them all.
-
-These messages contain only the kind of event and a link. The link asks you to sign in if needed and opens the task only if you still have access. If you are in the middle of typing, Operanda asks before leaving the page.
-
-Signing out or changing your password turns notifications off for the device; turn them on again after signing in. Messages already accepted by a mail or push service may still arrive.
-
-**Install Operanda as an app.** In Chrome or Edge use **Install Operanda** in the same section or the browser menu. On iPhone and iPad (iOS 16.4 or later) open Operanda in Safari, choose **Share → Add to Home Screen**, and open it from there: device notifications work only in the installed app. Not every browser supports installation or notifications, and a phone may delay them to save power. Operanda needs a connection; it does not work offline.
-
-Step by step for Android and iPhone: [Install Operanda on your phone](INSTALL_ON_PHONE.md).
-
 ## If something is not working
 
 | Problem | What to check |
