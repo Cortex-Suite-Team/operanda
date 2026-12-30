@@ -14,7 +14,7 @@
 
 Operanda brings organizational structure, business processes and everyday work together in one application.
 
-Operanda 0.1.22 lets a business process launched by hand start its first Pool stage only after a chosen delay.
+Operanda 0.1.26 adds a Kanban board made for phones, in the browser and in the installed app, and offers open pages the new version after an update.
 
 ## Capabilities
 

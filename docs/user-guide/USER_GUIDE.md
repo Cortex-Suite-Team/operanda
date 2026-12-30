@@ -1,6 +1,6 @@
 # Operanda User Guide
 
-**Version 0.1.23 · English**
+**Version 0.1.26 · English**
 
 Operanda helps you organize a team, assign work, and see what has been done. You can start with direct assignments today and design repeatable business processes later. No process design is needed to issue a direct assignment.
 
@@ -248,6 +248,22 @@ Signing out or changing your password turns notifications off for the device; tu
 **Install Operanda as an app.** In Chrome or Edge use **Install Operanda** in the same section or the browser menu. On iPhone and iPad (iOS 16.4 or later) open Operanda in Safari, choose **Share → Add to Home Screen**, and open it from there: device notifications work only in the installed app. Not every browser supports installation or notifications, and a phone may delay them to save power. Operanda needs a connection; it does not work offline.
 
 Step by step for Android and iPhone: [Install Operanda on your phone](INSTALL_ON_PHONE.md).
+
+### Work from a phone
+
+Open the same address, or the installed app. On a small screen Operanda shows the workspace made for daily work:
+
+- Swipe left or right to move between the board columns, or tap a column name; the number shows how many tasks it holds. A swipe never moves a task: use the buttons inside the task.
+- Choose **My Tasks**, **My Orders** or **My Organization** in the list above the columns.
+- Tap the organization name to change the organization or position. **Sign out** is in **Profile**.
+- **Back** closes the open task or form and returns you to the same column.
+
+If something is not saved, Operanda asks before closing a window, on a computer as well. Organization and process design, user management and analytics are available on a larger screen.
+
+### Update the page after a new release
+
+When your organization's Operanda has been updated while you have it open, a line **A new version of Operanda is available** appears at the top. Click **Update** when it suits you: Operanda never reloads by itself. If something is not saved, Operanda asks first; choose **Stay** to save it. You stay signed in, and notifications on this device keep working. This is the same in the browser and in the installed app.
+
 
 ## If something is not working
 

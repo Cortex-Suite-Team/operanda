@@ -1,6 +1,6 @@
 # Operanda Administration Guide
 
-**Version 0.1.23 · English**
+**Version 0.1.26 · English**
 
 This guide is for the person who installs and maintains a self-hosted Operanda instance. For organizing a company, inviting employees and assigning work, see the [User Guide](../user-guide/USER_GUIDE.md).
 
@@ -36,14 +36,14 @@ Google sign-in is optional. A Cortex Suite installation is not required.
 
 ### 2. Download and install
 
-Obtain the versioned Linux distribution archive and its matching SHA-256 checksum from the [Releases page](https://github.com/Cortex-Suite-Team/operanda/releases) or your authorized distribution source. These instructions describe version 0.1.23; check which release is available before downloading. Use the distribution archive, not GitHub's automatically generated source ZIP or tarball.
+Obtain the versioned Linux distribution archive and its matching SHA-256 checksum from the [Releases page](https://github.com/Cortex-Suite-Team/operanda/releases) or your authorized distribution source. These instructions describe version 0.1.26; check which release is available before downloading. Use the distribution archive, not GitHub's automatically generated source ZIP or tarball.
 
-Put both files in the same directory. The example below uses the 0.1.23 package name; `REVISION` stands for the 12-character revision in the actual filename:
+Put both files in the same directory. The example below uses the 0.1.26 package name; `REVISION` stands for the 12-character revision in the actual filename:
 
 ```sh
-sha256sum -c operanda-0.1.23-REVISION-linux-x86_64.tar.gz.sha256
-tar -xzf operanda-0.1.23-REVISION-linux-x86_64.tar.gz
-cd operanda-0.1.23-REVISION
+sha256sum -c operanda-0.1.26-REVISION-linux-x86_64.tar.gz.sha256
+tar -xzf operanda-0.1.26-REVISION-linux-x86_64.tar.gz
+cd operanda-0.1.26-REVISION
 tar -xzf operanda-*-deploy.tar.gz
 cd deploy
 sudo sh install.sh ..
@@ -81,7 +81,7 @@ Open `https://your-domain.example/admin/` from the IP/network allowed at install
 | Updates | See the installed and available version, check for updates and install an update |
 | Backups | View available backup status; perform actual backup and restore on the server |
 
-The screenshots below are from a synthetic demonstration instance. The example email addresses and organizations are fictional. Some images were captured on an earlier version of the console; follow the instructions for 0.1.23.
+The screenshots below are from a synthetic demonstration instance. The example email addresses and organizations are fictional. Some images were captured on an earlier version of the console; follow the instructions for 0.1.26.
 
 Organization Administration in the main application is not system administrator access. Give people only the access they need.
 
@@ -133,6 +133,13 @@ Click **Send a test email**, enter an inbox you can read and check that the mess
 Leave the password field blank to keep the stored password. Enter a replacement to change it. Select **Clear SMTP password** only when you intend to remove it. Secrets are not displayed back to you.
 
 The settings are shared by the web application and background services. Saving them does not require a container restart and ordinary updates preserve them.
+
+### Email and device notifications
+
+People turn on email and device notifications for themselves in **Profile → Notifications**. Both are off by default. You provide three things: working SMTP, `OPERANDA_PUBLIC_URL` set to the HTTPS address of the instance, and outgoing HTTPS from the server to the browser push services listed in the operations guide. The `notifier` service sends these copies separately from the execution of tasks.
+
+If a person reports missing notifications, run `external_notifications status` in the app container and look at the reasons. It shows no addresses or task content.
+
 
 ### Choose registration and sign-in options
 
@@ -254,15 +261,15 @@ sudo python3 updater.py install --backup-cert /secure/backup-recipient.pem --bac
 
 **Existing installations of 0.1.20 or earlier:** perform the first update to 0.1.21 or later from the server. This one-time update also installs the updater. Then:
 
-1. Download and verify the 0.1.23 distribution, then unpack it into a separate directory as in [Download and install](#2-download-and-install). Do not unpack it over the installed `deploy` directory.
+1. Download and verify the 0.1.26 distribution, then unpack it into a separate directory as in [Download and install](#2-download-and-install). Do not unpack it over the installed `deploy` directory.
 2. Move any local change of supplied deployment files into `compose.override.yaml` or `nginx/local.d/` as described above.
 3. Make and verify an encrypted backup, as in [Set up backups](#set-up-backups).
 4. From any directory, run the new release's updater against the **installed** deployment directory. Use your actual paths:
 
 ```sh
-sudo python3 /path/to/operanda-0.1.23-REVISION/deploy/updater.py \
+sudo python3 /path/to/operanda-0.1.26-REVISION/deploy/updater.py \
   --deploy-dir /srv/operanda/deploy bootstrap \
-  --release /path/to/operanda-0.1.23-REVISION \
+  --release /path/to/operanda-0.1.26-REVISION \
   --backup-cert /secure/backup-recipient.pem \
   --backup-dir /srv/operanda/backups
 ```
